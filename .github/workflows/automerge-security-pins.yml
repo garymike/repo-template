@@ -1,0 +1,64 @@
+name: Auto-merge security-workflows pins
+
+# Turns on auto-merge for one kind of PR only: a Dependabot github-actions update
+# in which every dependency is a garymike/security-workflows reusable workflow.
+# Those pins are our own code, and a bad one fails the very checks it updates,
+# so the required checks are a real test of the change. Anything else Dependabot
+# opens (third-party actions, any language ecosystem, mixed groups) stays manual.
+#
+# OFF until you opt in, because a template copies files but not settings. A new
+# repo has no branch protection, and `gh pr merge --auto` on a PR with nothing
+# required merges it straight away, unscanned. Opt in only after:
+#   1. Settings > General > "Allow auto-merge" is on;
+#   2. main requires the security checks (scan, gha-security, plus sast and
+#      iac-security if you keep them) through branch protection or a ruleset;
+#   3. the repo variable AUTOMERGE_SECURITY_PINS is set to `true`
+#      (gh variable set AUTOMERGE_SECURITY_PINS --body true).
+#
+# A merge made by GITHUB_TOKEN does not trigger other workflows, so CodeQL's
+# `push: main` run does not fire for these merges. The weekly schedule covers main.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  automerge:
+    # The PR author, not github.actor: a re-run or a push by someone else onto the
+    # Dependabot branch must not count. fetch-metadata also refuses a PR that
+    # carries a commit Dependabot did not author.
+    if: >-
+      vars.AUTOMERGE_SECURITY_PINS == 'true' &&
+      github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # merge the PR once the checks pass
+      pull-requests: write   # enable auto-merge on it
+    steps:
+      - name: Read the Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Enable auto-merge if every update is a security-workflows pin
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          DEPS_JSON: ${{ steps.meta.outputs.updated-dependencies-json }}
+        run: |
+          set -euo pipefail
+          if [ "$ECOSYSTEM" != "github_actions" ]; then
+            echo "::notice::Ecosystem is '$ECOSYSTEM', not github_actions; leaving this PR for review."
+            exit 0
+          fi
+          total=$(jq 'length' <<<"$DEPS_JSON")
+          ours=$(jq '[.[] | select(.dependencyName | startswith("garymike/security-workflows/"))] | length' <<<"$DEPS_JSON")
+          if [ "$total" -eq 0 ] || [ "$ours" -ne "$total" ]; then
+            echo "::notice::$ours of $total updates are security-workflows pins; leaving this PR for review."
+            exit 0
+          fi
+          gh pr merge --auto --squash "$PR_URL"
+          echo "::notice::Auto-merge enabled: all $total updates are security-workflows pins. It merges once the required checks pass."

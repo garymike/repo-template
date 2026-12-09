@@ -23,7 +23,13 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # Groups match in order, so the security-workflows pins get a PR of their own
+    # instead of riding along with third-party actions. That split is what lets
+    # automerge-security-pins.yml act on them: it only merges a PR in which every
+    # update is a security-workflows pin.
     groups:
+      security-workflows:
+        patterns: ["garymike/security-workflows*"]
       github-actions:
         patterns: ["*"]
 
