@@ -12,6 +12,12 @@ See [RELEASING.md](RELEASING.md) for how to cut a release.
 
 <!-- Add changes here as you work. Move to a versioned section on release. -->
 
+### Added
+- `automerge-security-pins.yml`: opt-in auto-merge for Dependabot PRs whose every update is a `garymike/security-workflows` pin. Off until the repo variable `AUTOMERGE_SECURITY_PINS` is `true`; requires "Allow auto-merge" and required security checks on `main`.
+
+### Changed
+- `dependabot.yml`: the `security-workflows` pins get their own group, ahead of the catch-all `github-actions` group, so they arrive as a PR the auto-merge workflow can act on.
+
 ---
 
 <!-- Example entry:
