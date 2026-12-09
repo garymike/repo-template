@@ -15,6 +15,12 @@
 # package.json, so every scaffolded repository inherited an entry pointing at a
 # manifest that did not exist -- while github-actions, the one entry that
 # applied to all of them, was the commented-out one.
+#
+# Every entry carries a `security` group with `applies-to: security-updates`, so
+# the security fixes for one ecosystem arrive as one PR instead of one PR per
+# advisory. Groups without `applies-to` cover version updates only, so the two
+# never mix. This replaces the repo's "Grouped security updates" toggle, which no
+# API can read, so the weekly audit could not verify it; it checks this file.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -28,6 +34,9 @@ updates:
     # automerge-security-pins.yml act on them: it only merges a PR in which every
     # update is a security-workflows pin.
     groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
       security-workflows:
         patterns: ["garymike/security-workflows*"]
       github-actions:
@@ -38,6 +47,10 @@ updates:
   #   schedule:
   #     interval: weekly
   #     day: monday
+  #   groups:
+  #     security:
+  #       applies-to: security-updates
+  #       patterns: ["*"]
   #   open-pull-requests-limit: 5
 
   # - package-ecosystem: pip
@@ -45,3 +58,7 @@ updates:
   #   schedule:
   #     interval: weekly
   #     day: monday
+  #   groups:
+  #     security:
+  #       applies-to: security-updates
+  #       patterns: ["*"]
