@@ -4,7 +4,7 @@ A GitHub repository template pre-wired with security defaults. Every new repo cr
 
 - **Gitleaks** secret scanning on every PR, plus a weekly scan of `main`
 - **Dependabot** configuration (uncomment the ecosystems you use), with security fixes grouped into one PR per ecosystem
-- **Opt-in auto-merge for `security-workflows` pin bumps** — off until you turn it on (step 6 below)
+- **Opt-in Dependabot auto-merge**, gated by the repo's required checks and its `automerge:` level — off until you turn it on (step 6 below)
 - **Weekly security audit** via [garymike/security-workflows](https://github.com/garymike/security-workflows)
 - **SECURITY.md** — private vulnerability reporting instructions
 - **`.github/repo-metadata.yml`** — visibility intent declaration checked by the weekly audit
@@ -28,7 +28,12 @@ After creating your repo, do these things:
 3. **Update `.github/dependabot.yml`** — uncomment the package ecosystems your project uses. Keep the `security` group (`applies-to: security-updates`) on every entry, including any you add.
 4. **Reset `CHANGELOG.md`** — keep the `Unreleased` heading and clear the scaffold note as you add real changes. See [RELEASING.md](RELEASING.md) for how to cut a release.
 5. **Turn on Malware alerts** — **Settings → Advanced Security → Dependabot → Malware alerts**. A template copies files, not settings, so a new repo starts with it off, and no API can switch it on.
-6. **Optional: auto-merge the `security-workflows` pin bumps.** Only once `main` requires the security checks, because a template copies files, not settings, and auto-merge on a branch with no required checks merges immediately. Then turn on **Settings → General → Allow auto-merge** and run `gh variable set AUTOMERGE_SECURITY_PINS --body true`. Every other Dependabot PR stays manual. See the header of `.github/workflows/automerge-security-pins.yml`.
+6. **Optional: auto-merge Dependabot PRs.** Set `automerge:` in `.github/repo-metadata.yml`:
+   - `tested`: minor and patch updates in every ecosystem. Use it only when `main` requires checks that run the code (tests, a type check, a build).
+   - `scanned`: GitHub Actions and minor/patch security updates only. Use it when the required checks are scans.
+   - `manual`: nothing.
+
+   Majors never auto-merge. Then make `main` require checks, turn on **Settings → General → Allow auto-merge**, and run `gh variable set DEPENDABOT_AUTOMERGE --body true`. The workflow refuses to act on a branch with no required checks, because auto-merge there would merge at once, untested. See the header of `.github/workflows/dependabot-automerge.yml`.
 
 ## Security pipeline
 
