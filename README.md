@@ -35,6 +35,8 @@ After creating your repo, do these things:
 
    Majors never auto-merge. Then make `main` require checks, turn on **Settings → General → Allow auto-merge**, and run `gh variable set DEPENDABOT_AUTOMERGE --body true`. The workflow refuses to act on a branch with no required checks, because auto-merge there would merge at once, untested. See the header of `.github/workflows/dependabot-automerge.yml`.
 
+   If `main` requires branches to be up to date, also run `gh variable set AUTOMERGE_DISPATCH --body "ci.yml security.yml"`, listing every workflow file whose jobs are required checks, and give each of them a `workflow_dispatch:` trigger. `.github/workflows/dependabot-keep-current.yml` then updates the oldest auto-merge PR that falls behind and re-runs its checks, one PR at a time; without it, every auto-merge leaves the rest of the queue waiting.
+
 ## Security pipeline
 
 The template wires into two reusable workflows in [garymike/security-workflows](https://github.com/garymike/security-workflows):
