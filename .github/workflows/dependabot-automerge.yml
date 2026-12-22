@@ -23,4 +23,4 @@ jobs:
       contents: write        # merge the PR once the checks pass
       pull-requests: write   # enable auto-merge on it; list its files
       issues: read           # the automerge-freeze circuit breaker
-    uses: garymike/security-workflows/.github/workflows/dependabot-automerge.yml@1779524813ac6464b810d1e20ef4c75e6c43b544
+    uses: garymike/security-workflows/.github/workflows/dependabot-automerge.yml@96f92cec1e017a75365aa9ec792163d8c2cc76c2
