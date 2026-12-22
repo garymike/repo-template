@@ -30,9 +30,9 @@ updates:
     cooldown:
       default-days: 7
     # Groups match in order, so the security-workflows pins get a PR of their own
-    # instead of riding along with third-party actions. That split is what lets
-    # automerge-security-pins.yml act on them: it only merges a PR in which every
-    # update is a security-workflows pin.
+    # instead of riding along with third-party actions. Where auto-merge is on, a
+    # PR of only these pins goes through at both the scanned and tested levels, so
+    # it never waits behind an action update that needs a review.
     groups:
       security:
         applies-to: security-updates
