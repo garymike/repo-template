@@ -42,6 +42,6 @@ jobs:
       checks: read           # read each PR's check runs
       statuses: write        # report the re-run results as commit statuses
       issues: read           # the automerge-freeze circuit breaker
-    uses: garymike/security-workflows/.github/workflows/dependabot-keep-current.yml@1779524813ac6464b810d1e20ef4c75e6c43b544
+    uses: garymike/security-workflows/.github/workflows/dependabot-keep-current.yml@96f92cec1e017a75365aa9ec792163d8c2cc76c2
     with:
       dispatch: ${{ vars.AUTOMERGE_DISPATCH }}
