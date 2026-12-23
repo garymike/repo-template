@@ -19,6 +19,7 @@ See [RELEASING.md](RELEASING.md) for how to cut a release.
 
 ### Changed
 - `dependabot.yml`: the `security-workflows` pins get their own group, ahead of the catch-all `github-actions` group, so they arrive as a PR the auto-merge workflow can act on.
+- README: the security pipeline table lists all five shared workflows, not two, and names betterleaks, which the secret scan uses, instead of Gitleaks. It also says where to handle a false positive.
 
 ---
 

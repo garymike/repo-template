@@ -68,7 +68,7 @@ jobs:
     uses: garymike/security-workflows/.github/workflows/sast.yml@96f92cec1e017a75365aa9ec792163d8c2cc76c2
 
   iac-security:
-    # Checkov over Dockerfiles, compose, Bicep, Terraform, pipelines. Drop this job
+    # Checkov over Dockerfiles, Bicep, Terraform, pipelines (not compose). Drop this job
     # if the repo carries no infrastructure-as-code.
     permissions:
       contents: read

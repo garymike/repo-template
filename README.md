@@ -2,7 +2,7 @@
 
 A GitHub repository template pre-wired with security defaults. Every new repo created from this template starts with:
 
-- **Gitleaks** secret scanning on every PR, plus a weekly scan of `main`
+- **Secret scanning** with betterleaks on every PR, plus a weekly scan of `main`
 - **Dependabot** configuration (uncomment the ecosystems you use), with security fixes grouped into one PR per ecosystem
 - **Opt-in Dependabot auto-merge**, gated by the repo's required checks and its `automerge:` level — off until you turn it on (step 6 below)
 - **Weekly security audit** via [garymike/security-workflows](https://github.com/garymike/security-workflows)
@@ -41,11 +41,18 @@ After creating your repo, do these things:
 
 ## Security pipeline
 
-The template wires into two reusable workflows in [garymike/security-workflows](https://github.com/garymike/security-workflows):
+`.github/workflows/security.yml` calls five reusable workflows in [garymike/security-workflows](https://github.com/garymike/security-workflows):
 
 | Workflow | Trigger | What it checks |
 |---|---|---|
-| `security-scan.yml` | PR, weekly + manual | Gitleaks secrets, unpinned actions, SECURITY.md presence |
+| `security-scan.yml` | PR, weekly + manual | Secrets (betterleaks), unpinned actions, SECURITY.md presence |
+| `gha-security.yml` | PR, weekly + manual | Workflow files: injection, excessive permissions, unpinned actions (zizmor, actionlint) |
+| `sast.yml` | PR, weekly + manual | Code, with Semgrep's default rules |
+| `iac-security.yml` | PR, weekly + manual | Dockerfiles, Bicep, Terraform and pipelines (Checkov) |
 | `security-audit.yml` | weekly + manual | Dependabot, Actions permissions, branch protection, delete-on-merge |
+
+`.github/workflows/codeql.yml` adds CodeQL. It starts with the workflow files only, so add your repo's languages to its matrix.
+
+If the secret scan flags a value that is not secret, see [what to do with a false positive](https://github.com/garymike/security-workflows#what-do-i-do-with-a-false-positive-in-the-secret-scan).
 
 The weekly [Claude security audit skill](https://github.com/garymike/skills) runs across all repos and catches anything the per-repo GHA can't see — new repos missing the template, account-level drift, OAuth/PAT hygiene.
