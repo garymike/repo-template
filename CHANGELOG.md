@@ -21,6 +21,9 @@ See [RELEASING.md](RELEASING.md) for how to cut a release.
 - `dependabot.yml`: the `security-workflows` pins get their own group, ahead of the catch-all `github-actions` group, so they arrive as a PR the auto-merge workflow can act on.
 - README: the security pipeline table lists all five shared workflows, not two, and names betterleaks, which the secret scan uses, instead of Gitleaks. It also says where to handle a false positive.
 
+### Removed
+- `SECURITY.md`, with its `REPO_NAME` placeholder that every new repo had to edit. A repo made from this template now inherits the policy from the account default in `garymike/.github`. The pull request checklist line that asked to update the file is gone too. Outside the `garymike` account nothing is inherited, and the README says what to add.
+
 ---
 
 <!-- Example entry:
