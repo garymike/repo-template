@@ -4,7 +4,7 @@ A GitHub repository template pre-wired with security defaults. Every new repo cr
 
 - **Secret scanning** with betterleaks on every PR, plus a weekly scan of `main`
 - **Dependabot** configuration (uncomment the ecosystems you use), with security fixes grouped into one PR per ecosystem
-- **Opt-in Dependabot auto-merge**, gated by the repo's required checks and its `automerge:` level — off until you turn it on (step 6 below)
+- **Opt-in Dependabot auto-merge**, gated by the repo's required checks and its `automerge:` level — off until you turn it on (step 7 below)
 - **Weekly security audit** via [garymike/security-workflows](https://github.com/garymike/security-workflows)
 - **Security policy** — inherited from the account default in [garymike/.github](https://github.com/garymike/.github), so there is no `SECURITY.md` to edit. Add one only when a repo needs its own: supported versions, or a different way to report. Outside the `garymike` account nothing is inherited, so add a `SECURITY.md`, or a default one in your own public `.github` repository
 - **`.github/repo-metadata.yml`** — visibility intent declaration checked by the weekly audit
@@ -27,8 +27,11 @@ After creating your repo, do these things:
 2. **Update `README.md`** — replace this file with your project's README.
 3. **Update `.github/dependabot.yml`** — uncomment the package ecosystems your project uses. Keep the `security` group (`applies-to: security-updates`) on every entry, including any you add.
 4. **Reset `CHANGELOG.md`** — keep the `Unreleased` heading and clear the scaffold note as you add real changes. See [RELEASING.md](RELEASING.md) for how to cut a release.
-5. **Turn on Malware alerts** — **Settings → Advanced Security → Dependabot → Malware alerts**. A template copies files, not settings, so a new repo starts with it off, and no API can switch it on.
-6. **Optional: auto-merge Dependabot PRs.** Set `automerge:` in `.github/repo-metadata.yml`:
+5. **Private repos: check what Actions will cost.** Hosted runners are free on public repos, but on a private one every job bills at least a minute, on every PR.
+   - If you have a disposable self-hosted runner that serves this repo, run `gh variable set SECURITY_RUNNER --body <label>` and the security scans use it. Let the runner serve the repo first, or the scans wait in the queue. Delete the variable to go back to hosted runners, and always do that before making the repo public.
+   - In your own CI, prefer one job over several short ones. If `main` requires PRs to be up to date, skip the run after each merge: it tests the same code again.
+6. **Turn on Malware alerts** — **Settings → Advanced Security → Dependabot → Malware alerts**. A template copies files, not settings, so a new repo starts with it off, and no API can switch it on.
+7. **Optional: auto-merge Dependabot PRs.** Set `automerge:` in `.github/repo-metadata.yml`:
    - `tested`: minor and patch updates in every ecosystem, and grouped security updates of any size, majors included. Use it only when `main` requires checks that run the code (tests, a type check, a build).
    - `scanned`: GitHub Actions and minor/patch security updates only. Use it when the required checks are scans.
    - `manual`: nothing.

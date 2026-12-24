@@ -18,6 +18,8 @@ See [RELEASING.md](RELEASING.md) for how to cut a release.
 - `dependabot-automerge.yml` and `dependabot-keep-current.yml`: opt-in auto-merge for Dependabot PRs, by the `automerge:` level in `repo-metadata.yml` (`tested`, `scanned` or `manual`). They call the shared workflows in `garymike/security-workflows`. Off until the repo variable `DEPENDABOT_AUTOMERGE` is `true`; requires "Allow auto-merge" and required checks on `main`. An open issue labelled `automerge-freeze` pauses it.
 
 ### Changed
+- `security.yml`: every scan takes its runner from the Actions variable `SECURITY_RUNNER`, still `ubuntu-latest` when it is not set. The README has a new setup step on what Actions costs on a private repo.
+- `dependabot-keep-current.yml`: runs only for finished checks on Dependabot branches, and its backstop runs once a day instead of every six hours.
 - `dependabot.yml`: the `security-workflows` pins get their own group, ahead of the catch-all `github-actions` group, so they arrive as a PR the auto-merge workflow can act on.
 - README: the security pipeline table lists all five shared workflows, not two, and names betterleaks, which the secret scan uses, instead of Gitleaks. It also says where to handle a false positive.
 

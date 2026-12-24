@@ -9,11 +9,13 @@ name: Dependabot keep current
 on:
   # A finished check may be the one an auto-merge was waiting for. Names that do
   # not exist in this repo simply never fire.
-  workflow_run:  # zizmor: ignore[dangerous-triggers] no checkout, no event data used; only the API
+  # The job ignores runs that aren't on a Dependabot branch: they can't unblock an
+  # auto-merge, and each run bills a minute.
+  workflow_run:  # zizmor: ignore[dangerous-triggers] no checkout, event data only in `if`; only the API
     workflows: [Security, CI, Test, build, CodeQL analysis]
     types: [completed]
   schedule:
-    - cron: '41 */6 * * *'   # backstop: workflow_run chains stop after three levels
+    - cron: '41 9 * * *'   # daily backstop (each run bills a minute on a private repo): workflow_run chains stop after three levels
   # A freeze takes effect at once, not at the next schedule.
   issues:
     types: [opened, labeled, reopened]
@@ -31,8 +33,9 @@ jobs:
     if: >-
       vars.DEPENDABOT_AUTOMERGE == 'true' &&
       (github.event_name != 'workflow_run' ||
-       github.event.workflow_run.event == 'pull_request' ||
-       github.event.workflow_run.event == 'workflow_dispatch') &&
+       (startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
+        (github.event.workflow_run.event == 'pull_request' ||
+         github.event.workflow_run.event == 'workflow_dispatch'))) &&
       (github.event_name != 'issues' ||
        contains(github.event.issue.labels.*.name, 'automerge-freeze'))
     permissions:
