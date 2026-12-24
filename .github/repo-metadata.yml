@@ -17,5 +17,5 @@ automerge: scanned
 deploys-on-merge: none
 purpose: >
   GitHub repository template pre-wired with security defaults — secret scanning,
-  Dependabot, weekly security audit via security-workflows, SECURITY.md,
-  PR template, .editorconfig, and .gitignore. Use when creating any new repo.
+  Dependabot, weekly security audit via security-workflows, PR template,
+  .editorconfig, and .gitignore. Use when creating any new repo.

@@ -6,7 +6,7 @@ A GitHub repository template pre-wired with security defaults. Every new repo cr
 - **Dependabot** configuration (uncomment the ecosystems you use), with security fixes grouped into one PR per ecosystem
 - **Opt-in Dependabot auto-merge**, gated by the repo's required checks and its `automerge:` level — off until you turn it on (step 6 below)
 - **Weekly security audit** via [garymike/security-workflows](https://github.com/garymike/security-workflows)
-- **SECURITY.md** — private vulnerability reporting instructions
+- **Security policy** — inherited from the account default in [garymike/.github](https://github.com/garymike/.github), so there is no `SECURITY.md` to edit. Add one only when a repo needs its own: supported versions, or a different way to report. Outside the `garymike` account nothing is inherited, so add a `SECURITY.md`, or a default one in your own public `.github` repository
 - **`.github/repo-metadata.yml`** — visibility intent declaration checked by the weekly audit
 - **PR template** — checklist covering secrets, tests, and security impact
 - **`.editorconfig`** — consistent formatting defaults
@@ -45,7 +45,7 @@ After creating your repo, do these things:
 
 | Workflow | Trigger | What it checks |
 |---|---|---|
-| `security-scan.yml` | PR, weekly + manual | Secrets (betterleaks), unpinned actions, SECURITY.md presence |
+| `security-scan.yml` | PR, weekly + manual | Secrets (betterleaks), unpinned actions, a security policy (its own or the inherited default) |
 | `gha-security.yml` | PR, weekly + manual | Workflow files: injection, excessive permissions, unpinned actions (zizmor, actionlint) |
 | `sast.yml` | PR, weekly + manual | Code, with Semgrep's default rules |
 | `iac-security.yml` | PR, weekly + manual | Dockerfiles, Bicep, Terraform and pipelines (Checkov) |
